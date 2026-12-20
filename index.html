@@ -93,11 +93,12 @@ document.addEventListener('DOMContentLoaded', async () => {
           .eq('id', data.user.id)
           .single();
 
-      if (profileError || !profile) {
-        message.textContent = 'Could not load your account profile.';
-        return;
-      }
-
+  if (profileError || !profile) {
+  message.textContent = profileError
+    ? 'Profile error: ' + profileError.message
+    : 'Profile not found in database.';
+  return;
+}
       gate.style.display = 'none';
       const strip = document.createElement('div');
       strip.className = 'role-strip';
