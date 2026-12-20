@@ -48,5 +48,5 @@ $('#menu').onclick=()=>$('#sidebar').classList.toggle('open');$('#notify').oncli
 function enterBTCPreview(role){localStorage.setItem('btc_preview_role',role);document.getElementById('roleGate').style.display='none';let strip=document.createElement('div');strip.className='role-strip';strip.id='roleStrip';strip.innerHTML='Previewing as <b>'+role+'</b> · This is a local demo, not a secured account. <button class="mini" style="float:right" onclick="document.getElementById('roleGate').style.display='grid'">Switch role</button>';let content=document.getElementById('content');if(content)content.prepend(strip)}
 (function(){let r=localStorage.getItem('btc_preview_role');if(r){document.getElementById('roleGate').style.display='none';window.addEventListener('load',()=>{let c=document.getElementById('content');if(c&&!document.getElementById('roleStrip')){let x=document.createElement('div');x.className='role-strip';x.id='roleStrip';x.innerHTML='Previewing as <b>'+r+'</b> · Local demo only. <button class="mini" style="float:right" onclick="document.getElementById('roleGate').style.display='grid'">Switch role</button>';c.prepend(x)}})}})();
 </script>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </body></html>
