@@ -49,4 +49,13 @@ function enterBTCPreview(role){localStorage.setItem('btc_preview_role',role);doc
 (function(){let r=localStorage.getItem('btc_preview_role');if(r){document.getElementById('roleGate').style.display='none';window.addEventListener('load',()=>{let c=document.getElementById('content');if(c&&!document.getElementById('roleStrip')){let x=document.createElement('div');x.className='role-strip';x.id='roleStrip';x.innerHTML='Previewing as <b>'+r+'</b> · Local demo only. <button class="mini" style="float:right" onclick="document.getElementById('roleGate').style.display='grid'">Switch role</button>';c.prepend(x)}})}})();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+  const SUPABASE_URL = "https://bob6498.github.io/break-the-chains-development/";
+  const SUPABASE_ANON_KEY = "sb_publishable_kqH9GRQLGLO0CDOajRBjlw_D97iMBk0";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+</script>
 </body></html>
